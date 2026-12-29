@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer"><title>销掌柜 · 问题巡检与整改追踪</title>
+<style>:root {
+  --ink: #152f2b;
+  --muted: #647872;
+  --edge: #dfe6e2;
+  --mint: #e1f2ea;
+  --green: #075e50;
+  --red: #bc472e;
+  --paper: #f4f6f3;
+  --warm: #ffecdc;
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --nums: "Avenir Next", "Helvetica Neue", var(--font)
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 14px/1.56 var(--font);
+  background: linear-gradient(150deg, #eff4ee, transparent 42%), var(--paper);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased
+}
+
+body:has(dialog[open]) {
+  overflow: hidden
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit
+}
+
+button {
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: default
+}
+
+a,
+button {
+  touch-action: manipulation
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role=button]:focus-visible {
+  outline: 3px solid #5aae99;
+  outline-offset: 2px
+}
+
+button:hover {
+  color: var(--green)
+}
+
+.i {
+  height: 17px;
+  width: 17px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+  vertical-align: middle
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -.7px
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 620
+}
+
+h3 {
+  font-size: 15px
+}
+
+small,
+.sm {
+  font-size: 12px;
+  color: var(--muted)
+}
+
+.muted {
+  color: var(--muted)
+}
+
+.wrap {
+  width: min(1250px, 92%);
+  margin: auto
+}
+
+header {
+  background: #fffffff5;
+  border-bottom: 1px solid var(--edge)
+}
+
+.top,
+.toptools,
+.brand,
+.btn,
+nav,
+.flex,
+.between,
+.tabs,
+.link,
+.meta,
+.title,
+.stat,
+.tag,
+.legend,
+.pick {
+  display: flex;
+  align-items: center
+}
+
+.top {
+  height: 73px;
+  gap: clamp(26px, 4vw, 66px)
+}
+
+.toptools,
+.meta,
+.flex,
+.tabs {
+  gap: 10px
+}
+
+.toptools {
+  margin-left: auto
+}
+
+.brand {
+  gap: 9px;
+  white-space: nowrap
+}
+
+.brand b {
+  font-size: 21px;
+  letter-spacing: .2px
+}
+
+.brand span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  padding-left: 10px;
+  border-left: 1px solid #cddad4;
+  line-height: 1.15
+}
+
+.between,
+.title {
+  justify-content: space-between;
+  gap: 12px
+}
+
+nav {
+  gap: clamp(19px, 2.4vw, 38px);
+  height: 100%
+}
+
+nav button {
+  height: 100%;
+  position: relative;
+  white-space: nowrap;
+  color: #50655f;
+  font-weight: 500;
+  font-size: 15px
+}
+
+nav button.active {
+  color: var(--green);
+  font-weight: 650
+}
+
+nav button.active:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--green);
+  border-radius: 4px 4px 0 0
+}
+
+.btn,
+.link {
+  white-space: nowrap;
+  gap: 7px;
+  font-weight: 550;
+  justify-content: center
+}
+
+.btn {
+  font-size: 13px;
+  min-height: 38px;
+  border-radius: 8px;
+  padding: 0 15px;
+  transition: background .15s, box-shadow .15s
+}
+
+.primary {
+  background: var(--green);
+  color: white
+}
+
+.primary:hover {
+  background: #094b41;
+  color: white
+}
+
+.lite {
+  background: white;
+  border: 1px solid #d6e1da
+}
+
+.lite:hover {
+  background: #f3faf7;
+  border-color: #b2c8bf
+}
+
+.link {
+  color: var(--green);
+  font-size: 13px
+}
+
+.link:hover {
+  text-decoration: underline
+}
+
+main {
+  padding-top: 30px
+}
+
+.title {
+  margin-bottom: 21px
+}
+
+.title p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted)
+}
+
+.meta {
+  color: #435952;
+  font: 500 13px var(--nums);
+  gap: 7px
+}
+
+.meta .i {
+  color: #748e84
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  box-shadow: 0 3px 5px #132a2102;
+  min-width: 0;
+  overflow: hidden
+}
+
+.dash {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  gap: 19px;
+  margin-bottom: 22px
+}
+
+.feature {
+  isolation: isolate;
+  position: relative;
+  background: radial-gradient(ellipse 100% 160% at 105% 20%, #196253, #0c493f 62%, #0b4038);
+  color: white;
+  min-height: 234px;
+  padding: 25px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 0
+}
+
+.art {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  width: 40%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d3e7df;
+  font: 500 12.5px var(--nums)
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  background: #d7f2ab;
+  color: #12493c;
+  padding: 4px 9px;
+  border-radius: 5px;
+  gap: 6px;
+  letter-spacing: .4px;
+  font-size: 12px;
+  font-weight: 650
+}
+
+.feature h2 {
+  font-size: clamp(21px, 1.65vw, 25px);
+  line-height: 1.43;
+  font-weight: 600;
+  max-width: 86%;
+  margin: 16px 0 8px;
+  letter-spacing: .1px
+}
+
+.feature p {
+  color: #d4e8e0;
+  max-width: 78%;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 20px
+}
+
+.feature .btn {
+  background: #fff;
+  color: #124b3f;
+  margin-top: auto;
+  min-height: 35px
+}
+
+.feature .btn:hover {
+  background: #d7f2ab
+}
+
+.summary {
+  padding: 21px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px
+}
+
+.summary .between h2 {
+  font-size: 16px
+}
+
+.num {
+  font-family: var(--nums);
+  font-variant-numeric: tabular-nums
+}
+
+.stat {
+  padding: 2px 0 1px
+}
+
+.stat button {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px
+}
+
+.stat button+button {
+  border-left: 1px solid var(--edge);
+  padding-left: 6%
+}
+
+.stat b {
+  font: 600 32px/1.15 var(--nums);
+  letter-spacing: -1.2px
+}
+
+.stat span {
+  font-size: 13px;
+  color: #536760;
+  white-space: nowrap
+}
+
+.warn {
+  color: var(--red)
+}
+
+.stat button:hover span {
+  text-decoration: underline
+}
+
+.bar {
+  display: flex;
+  height: 9px;
+  overflow: hidden;
+  gap: 3px;
+  border-radius: 3px
+}
+
+.bar>span {
+  background: var(--col)
+}
+
+.legend {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 11px
+}
+
+.legend button {
+  color: #536a61;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px
+}
+
+.legend button:hover {
+  color: var(--ink);
+  text-decoration: underline
+}
+
+.legend b {
+  color: var(--ink);
+  font-size: 13px
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--col)
+}
+
+.pool {
+  padding-top: 14px;
+  border-top: 1px solid #eaf0ed
+}
+
+.boardHead {
+  padding: 20px 24px 17px;
+  gap: 15px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap
+}
+
+.boardHead .link {
+  margin-left: auto
+}
+
+.boardHead small {
+  margin-left: 7px;
+  font-weight: 400
+}
+
+.filters,
+.boardHead .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.filters {
+  padding: 17px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--edge)
+}
+
+.filter {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: transparent;
+  color: #567068;
+  font-size: 13px;
+  white-space: nowrap
+}
+
+.filter.on {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600
+}
+
+.filter:not(.on):hover {
+  background: #f4f7f5
+}
+
+.viewTabs {
+  padding: 16px 18px 0;
+  flex-wrap: wrap;
+  gap: 3px
+}
+
+.statsline {
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 13px
+}
+
+.statsline b {
+  color: var(--ink)
+}
+
+.grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.5fr .7fr .64fr .56fr 31px;
+  gap: 18px;
+  padding: 15px 24px
+}
+
+.grid.head {
+  padding: 10px 24px;
+  color: #546962;
+  background: #f6f8f6;
+  border-block: 1px solid #e6ede9;
+  font-size: 12px;
+  font-weight: 500
+}
+
+.row {
+  border-bottom: 1px solid #e9efeb;
+  cursor: pointer;
+  background: white;
+  transition: background .12s
+}
+
+.row:hover,
+.entry:hover {
+  background: #f6faf7
+}
+
+.row:focus-visible {
+  outline-offset: -3px
+}
+
+.row .headline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #19362d;
+  overflow-wrap: anywhere;
+  line-height: 1.5
+}
+
+.row .caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-top: 5px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted)
+}
+
+.row .caption .id {
+  font: 500 12px var(--nums);
+  letter-spacing: .15px;
+  color: #657b73
+}
+
+.mini {
+  font: 650 11px var(--nums);
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: #e9efeb;
+  color: #445c52
+}
+
+.mini.p0 {
+  color: #a03b22;
+  background: #ffede7
+}
+
+.mini.p1 {
+  color: #995809;
+  background: #fff4db
+}
+
+.cell {
+  font-size: 13px;
+  overflow-wrap: anywhere
+}
+
+.cell .sm {
+  margin-top: 3px
+}
+
+.tag {
+  width: fit-content;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.45;
+  padding: 4px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  background: #f0f3f3;
+  color: #546968
+}
+
+.tag:before {
+  content: '';
+  background: currentColor;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%
+}
+
+.tag.待解决,
+.tag.已复发,
+.tag.待核实 {
+  background: #fff2e8;
+  color: #ab501a
+}
+
+.tag.已关闭,
+.tag.已解决 {
+  background: #e6f4ec;
+  color: #147552
+}
+
+.tag.进行中 {
+  background: #eaf1ff;
+  color: #3166a5
+}
+
+.tag.待复验,
+.tag.测试中 {
+  background: #f0edff;
+  color: #6051a1
+}
+
+.person {
+  display: flex;
+  gap: 7px;
+  align-items: center
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  border-radius: 50%;
+  background: #e1f1e8;
+  font-size: 12px
+}
+
+.row .i {
+  color: #839891;
+  justify-self: end
+}
+
+.empty {
+  padding: 54px 15px;
+  text-align: center;
+  color: var(--muted)
+}
+
+.empty .link {
+  margin: 14px auto 0
+}
+
+.notes {
+  margin-top: 18px;
+  padding: 16px 22px;
+  border-radius: 12px;
+  background: #e9efeb;
+  color: #4a6158;
+  font-size: 13px
+}
+
+.notes b {
+  color: #29473d
+}
+
+.search {
+  flex: 1;
+  min-width: 180px;
+  position: relative
+}
+
+.search .i {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  color: var(--muted)
+}
+
+input,
+select,
+textarea {
+  background: #fff;
+  border: 1px solid #d6e0db;
+  border-radius: 7px;
+  min-width: 0;
+  width: 100%;
+  padding: 9px 11px;
+  line-height: 1.4;
+  font-size: 14px
+}
+
+select {
+  cursor: pointer;
+  height: 40px
+}
+
+.filters select {
+  width: auto;
+  font-size: 13px;
+  max-width: 195px
+}
+
+.search input {
+  padding-left: 38px
+}
+
+.listing .grid {
+  grid-template-columns: 1.52fr .69fr .57fr .58fr .55fr 19px
+}
+
+.tableFoot {
+  padding: 13px 23px;
+  font-size: 12px;
+  color: var(--muted)
+}
+
+.smallline {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 11px 21px 0
+}
+
+.entries {
+  margin-top: 15px
+}
+
+.entry {
+  padding: 19px 24px;
+  border-bottom: 1px solid var(--edge);
+  display: grid;
+  grid-template-columns: 128px 1fr 100px;
+  gap: 16px;
+  align-items: start
+}
+
+.entry p {
+  color: #536a62;
+  font-size: 13px;
+  margin-top: 5px
+}
+
+.entry .link {
+  align-self: center
+}
+
+.entrytime {
+  color: var(--muted);
+  font-family: var(--nums);
+  font-size: 13px
+}
+
+.entrytime b {
+  color: var(--ink);
+  display: block
+}
+
+.entry h3 {
+  font-weight: 600
+}
+
+footer.wrap {
+  display: flex;
+  justify-content: space-between;
+  color: #677d74;
+  font-size: 12px;
+  padding: 20px 1px 25px
+}
+
+dialog {
+  border: none;
+  padding: 0;
+  margin: 0 0 0 auto;
+  max-width: 100%;
+  width: 545px;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  color: var(--ink);
+  background: white;
+  box-shadow: -20px 0 50px #102e2410
+}
+
+dialog::backdrop {
+  background: #0c25285c;
+  backdrop-filter: blur(2px)
+}
+
+dialog[open] {
+  animation: slidein .2s ease-out
+}
+
+@keyframes slidein {
+  from {
+    transform: translateX(28px);
+    opacity: .3
+  }
+
+  to {
+    transform: none;
+    opacity: 1
+  }
+}
+
+.dtop {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 3;
+  border-bottom: 1px solid var(--edge);
+  padding: 17px 25px
+}
+
+.iconbtn {
+  padding: 6px;
+  color: var(--muted);
+  line-height: 1;
+  border-radius: 6px
+}
+
+.iconbtn:hover {
+  background: var(--mint)
+}
+
+.iconbtn .i {
+  width: 21px;
+  height: 21px
+}
+
+.dtop h2 {
+  font-size: 17px
+}
+
+.inner {
+  padding: 20px 25px 34px;
+  overflow-wrap: anywhere
+}
+
+.inner h2 {
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 13px 0
+}
+
+.inner p {
+  margin-bottom: 10px
+}
+
+.block {
+  padding: 15px;
+  background: #f3f7f4;
+  border-radius: 10px;
+  margin: 15px 0;
+  line-height: 1.75
+}
+
+.block.next {
+  border-left: 3px solid var(--green);
+  background: #edf7f1
+}
+
+.inner h3 {
+  margin: 14px 0 8px
+}
+
+.block h3 {
+  margin: 0 0 5px
+}
+
+.inner .sm {
+  line-height: 1.7
+}
+
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 16px;
+  margin: 12px 0
+}
+
+.span {
+  grid-column: 1/-1
+}
+
+label.field {
+  font-weight: 550;
+  display: block;
+  font-size: 13px
+}
+
+label.field :is(input, textarea, select) {
+  margin-top: 5px;
+  font-weight: 400
+}
+
+textarea {
+  resize: vertical;
+  min-height: 67px
+}
+
+.actionbar {
+  position: sticky;
+  bottom: 0;
+  background: #fffffff5;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 12px 25px;
+  border-top: 1px solid var(--edge);
+  z-index: 3
+}
+
+.actionbar button {
+  flex: 1
+}
+
+.timeline {
+  border-left: 1px solid #d9e4dc;
+  margin-left: 5px;
+  padding-left: 18px
+}
+
+.timeline>div {
+  position: relative;
+  margin-bottom: 14px;
+  white-space: pre-line
+}
+
+.timeline>div:before {
+  display: block;
+  position: absolute;
+  left: -23px;
+  top: 6px;
+  border: 2px solid white;
+  border-radius: 50%;
+  content: '';
+  height: 7px;
+  width: 7px;
+  background: #4c8975
+}
+
+.time {
+  font-family: var(--nums);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 3px
+}
+
+.msg {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 550
+}
+
+.filebox {
+  padding: 18px;
+  border: 1px dashed #b5cbc0;
+  margin: 12px 0;
+  border-radius: 10px
+}
+
+.filebox .btn {
+  margin-top: 12px
+}
+
+.filebox input {
+  padding: 7px;
+  font-size: 12px
+}
+
+.filebox .sm {
+  margin: 6px 0
+}
+
+#toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  max-width: 92%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  background: #102f2b;
+  color: white;
+  border-radius: 9px;
+  transition: opacity .25s;
+  padding: 10px 18px;
+  z-index: 11
+}
+
+#toast.show {
+  opacity: 1
+}
+
+.pill {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600
+}
+
+.hide {
+  display: none !important
+}
+
+@media(max-width:1100px) {
+  .wrap {
+    width: 94%
+  }
+
+  .top {
+    gap: 24px
+  }
+
+  nav {
+    gap: 20px
+  }
+
+  .brand span {
+    display: none
+  }
+
+  .grid,
+  .listing .grid {
+    gap: 12px;
+    padding: 14px 17px
+  }
+
+  .grid.head {
+    padding: 10px 17px
+  }
+
+  .stat button+button {
+    padding-left: 4%
+  }
+
+  .feature {
+    padding: 22px
+  }
+
+  .summary {
+    padding: 18px
+  }
+
+  .feature h2 {
+    max-width: 92%
+  }
+
+  .feature p {
+    max-width: 86%
+  }
+
+  .art {
+    opacity: .65
+  }
+}
+
+@media(max-width:880px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px;
+    padding-top: 12px
+  }
+
+  .brand span {
+    display: inline
+  }
+
+  .top nav {
+    order: 3;
+    width: 100%;
+    height: 44px;
+    justify-content: flex-start;
+    gap: 28px;
+    overflow: auto
+  }
+
+  .dash {
+    grid-template-columns: 1fr;
+    gap: 14px
+  }
+
+  .feature {
+    min-height: 195px
+  }
+
+  .feature h2 {
+    margin: 12px 0 6px
+  }
+
+  .feature p {
+    margin-bottom: 15px
+  }
+
+  .summary {
+    gap: 14px
+  }
+
+  .stat button+button {
+    padding-left: 8%
+  }
+
+  .board .head.grid {
+    display: none
+  }
+
+  .grid,
+  .listing .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 20px;
+    gap: 7px 10px;
+    border-top: 1px solid var(--edge);
+    border-bottom: 0
+  }
+
+  .grid>div:first-child {
+    grid-column: 1/-1
+  }
+
+  .grid>.i {
+    grid-row: 2;
+    grid-column: 4
+  }
+
+  .grid .cell:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/3
+  }
+
+  .grid .cell:nth-child(3) {
+    grid-column: 3
+  }
+
+  .grid .cell:nth-child(4) {
+    grid-column: 1/3
+  }
+
+  .grid .cell:nth-child(5) {
+    grid-column: 3/5
+  }
+
+  .grid.row .cell .sm {
+    display: inline;
+    margin-left: 6px
+  }
+
+  .avatar {
+    display: none
+  }
+
+  .cell {
+    font-size: 12px
+  }
+
+  .person:before {
+    content: '整改：';
+    color: var(--muted)
+  }
+
+  .person {
+    gap: 0
+  }
+
+  .listing .grid.row .cell:nth-child(4) {
+    grid-column: 3/5;
+    grid-row: 3
+  }
+
+  .listing .grid.row .cell:nth-child(3) {
+    grid-column: 1/3;
+    grid-row: 3
+  }
+
+  .listing .grid.row .cell:nth-child(5) {
+    grid-row: 2;
+    grid-column: 3
+  }
+
+  .row .caption {
+    gap: 4px 6px
+  }
+
+  .filters {
+    padding: 13px
+  }
+
+  .search {
+    flex-basis: 100%
+  }
+
+  .filters select {
+    max-width: 45%;
+    height: 36px;
+    font-size: 12px;
+    padding: 5px
+  }
+
+  .boardHead {
+    padding: 15px;
+    gap: 8px
+  }
+
+  .boardHead .tabs {
+    order: 3;
+    width: 100%
+  }
+
+  .boardHead h2 {
+    font-size: 16px
+  }
+
+  .entry {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 16px
+  }
+
+  .entrytime {
+    grid-column: 1/-1
+  }
+
+  .entrytime b {
+    display: inline;
+    margin-right: 9px
+  }
+
+  main {
+    padding-top: 20px
+  }
+
+  .title {
+    margin-bottom: 14px
+  }
+
+  .dash {
+    margin-bottom: 15px
+  }
+}
+
+@media(max-width:600px) {
+  .wrap {
+    width: calc(100% - 28px)
+  }
+
+  .brand span {
+    display: none
+  }
+
+  .brand b {
+    font-size: 18px
+  }
+
+  .brand svg {
+    width: 32px;
+    height: 32px
+  }
+
+  .brand {
+    gap: 6px
+  }
+
+  .toptools {
+    gap: 6px
+  }
+
+  .top .btn {
+    font-size: 12px;
+    padding: 0 9px;
+    gap: 4px;
+    min-height: 33px
+  }
+
+  .top nav {
+    justify-content: space-between;
+    gap: 11px;
+    scrollbar-width: none
+  }
+
+  .top nav button {
+    font-size: 13.5px
+  }
+
+  .title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px
+  }
+
+  .title p {
+    font-size: 12px
+  }
+
+  .meta {
+    font-size: 12px
+  }
+
+  .title h1 {
+    font-size: 23px
+  }
+
+  .feature {
+    padding: 18px;
+    min-height: 0
+  }
+
+  .feature h2 {
+    font-size: 19px;
+    max-width: 96%
+  }
+
+  .feature p {
+    font-size: 13px;
+    max-width: 88%
+  }
+
+  .art {
+    width: 46%;
+    opacity: .45
+  }
+
+  .summary {
+    gap: 12px;
+    padding: 15px
+  }
+
+  .stat button+button {
+    padding-left: 4%
+  }
+
+  .stat b {
+    font-size: 26px
+  }
+
+  .stat span {
+    font-size: 12px
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px
+  }
+
+  .legend button {
+    font-size: 12px
+  }
+
+  .pool {
+    padding-top: 12px
+  }
+
+  .boardHead .link {
+    font-size: 12px
+  }
+
+  .boardHead .tabs {
+    gap: 2px
+  }
+
+  .filter {
+    font-size: 12px;
+    padding: 5px 9px
+  }
+
+  .dtop,
+  .inner,
+  .actionbar {
+    padding-left: 16px;
+    padding-right: 16px
+  }
+
+  .formgrid {
+    gap: 12px
+  }
+
+  .grid,
+  .listing .grid {
+    padding: 14px;
+    gap: 6px 3px
+  }
+
+  .entry {
+    display: block
+  }
+
+  .entry h3 {
+    margin-top: 5px
+  }
+
+  .entry .link {
+    margin-top: 8px
+  }
+
+  .notes {
+    font-size: 12px;
+    padding: 14px
+  }
+
+  .viewTabs {
+    padding: 11px 10px 0
+  }
+
+  .inner h2 {
+    font-size: 18px
+  }
+
+  footer.wrap {
+    gap: 3px;
+    flex-direction: column
+  }
+
+  .row .headline {
+    font-size: 14px
+  }
+
+  .tableFoot {
+    padding: 12px 14px
+  }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+
+  .dash,
+  .board,
+  .entries {
+    animation: appear .28s ease-out
+  }
+
+  @keyframes appear {
+    from {
+      opacity: .25;
+      transform: translateY(5px)
+    }
+
+    to {
+      opacity: 1;
+      transform: none
+    }
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important
+  }
+}
+
+.viewLabel{background:#e6f3ec;color:var(--green);padding:5px 10px;border-radius:6px;font-weight:600;font-size:12px;white-space:nowrap}
+.toptools{gap:14px}.brand span{white-space:nowrap}.toptools .btn{min-height:34px}
+.listing .grid{grid-template-columns:minmax(240px,2fr) .65fr .65fr .66fr .59fr 16px}
+.row .headline{font-size:14.5px}.feature p{line-height:1.8}.noteLink{font-weight:600;color:var(--green)}
+.row .caption{gap:6px}.timeline{margin-top:20px}.inner .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 0}.infoTitle{font-size:12px;color:var(--muted);margin-bottom:3px}
+.detailStatus{gap:10px}.legend button{min-height:22px}.public-time{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;font-weight:600}.public-time .dot{background:#479d7f}
+@media(max-width:1050px){.top{gap:20px}.toptools{gap:7px}nav{gap:16px}.toptools .btn{padding:0 10px}}
+@media(max-width:880px){.listing .grid{grid-template-columns:1fr 1fr 1fr 20px}.legend{gap:6px}.tag{padding:3px 7px}.boardHead .tabs{row-gap:4px}.entrytime{display:flex;gap:8px}.title .meta{font-size:13px}}
+@media(max-width:600px){.row .headline{font-size:14px}.viewLabel{font-size:11px;padding:5px 8px}.feature p{max-width:89%}.stat button+button{padding-left:4%}.stat span{font-size:11.5px}.eyebrow{font-size:12px}.tabs .filter{padding:5px 8px}.title p{line-height:1.65}.feature h2{font-size:19px}.top nav button{font-size:13px}.summary .between h2{font-size:15.5px}.toptools .btn{min-height:31px}.feature .btn{min-height:34px}.grid{row-gap:7px}.entry p{margin:5px 0 9px}}
+@media(max-width:364px){.top nav{gap:8px}.top nav button{font-size:12px}.stat span{font-size:10.8px}.stat button+button{padding-left:2%}.stat b{font-size:23px}.brand b{font-size:17px}.viewLabel{padding-inline:6px}.toptools .btn{padding:0 7px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+</defs></svg>
+<header><div class="wrap top"><button class="brand" data-go="首页" aria-label="回到巡检首页"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#07574c"/><path d="M10 12h15M10 19h8m-8 7h6" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><path d="M20 24l4 4 7-10" fill="none" stroke="#dbfa9c" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg><b>销掌柜</b><span>巡检台</span></button><nav id="nav" aria-label="工作区"></nav><div class="toptools"><span class="viewLabel">脱敏只读</span><button class="btn lite" id="share">复制链接</button></div></div></header>
+<main class="wrap" id="page"></main>
+<footer class="wrap"><span>销掌柜 · 公开巡检摘要</span><span>仅供查看 · 不含个人、客户与原始工单信息</span></footer>
+<dialog id="sheet" aria-labelledby="dialogtitle"></dialog><div role="status" id="toast"></div>
+<script type="application/json" id="initial">{"items":[{"code":"T001","stage":"拜访跟进","role":"拜访销售","title":"拜访后，跟进记录保存到正确的商机了吗？","action":"保存结果仍待核实。先确认原商机、实际跟进人及保存时间，再决定是否补录，避免重复派单。","kind":"双方协作","priority":"待定","status":"待核实","assigned":false,"origin":"巡检","day":"2026-12-25"},{"code":"T002","stage":"首判与催办","role":"线索负责人","title":"核不清线索状态时，谁来接手？","action":"核对当前归属和可见范围，再决定是否催办；结果不明时保留人工待办。","kind":"双方协作","priority":"待定","status":"待核实","assigned":false,"origin":"巡检","day":"2026-12-25"},{"code":"T003","stage":"任务启动","role":"跟进岗","title":"上次提交的请求有没有启动？","action":"核对是否已重试并完成，同一任务的多次尝试不重复计数。","kind":"待定位","priority":"待定","status":"待核实","assigned":false,"origin":"巡检","day":"2026-12-26"},{"code":"T004","stage":"表单提交","role":"提交销售","title":"表单运行结束，是否真正入库？","action":"对照提交结果、记录保存情况和后续动作。跨时段完成的任务不记为漏办。","kind":"流程设置","priority":"待定","status":"待核实","assigned":false,"origin":"巡检","day":"2026-12-25"},{"code":"T005","stage":"跟进复核","role":"销售主管","title":"受阻的跟进是否漏记或重复？","action":"按原单查最后一次提交与跟进记录，不靠发生时间猜测对应关系。","kind":"待定位","priority":"待定","status":"待核实","assigned":false,"origin":"巡检","day":"2026-12-25"},{"code":"T006","stage":"线索录入","role":"建档销售","title":"线索来源与推荐人是否对应？","action":"核对来源选择和实际保存的推荐人。","kind":"流程设置","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-18"},{"code":"T007","stage":"线索录入","role":"建档销售","title":"名片信息能否完整录入？","action":"逐项比对图片中的必要信息和建档结果。","kind":"待定位","priority":"P1","status":"测试中","assigned":false,"origin":"飞书","day":"2026-12-18"},{"code":"T008","stage":"线索录入","role":"建档销售","title":"外部推荐线索缺少推荐人时怎么办？","action":"明确必填条件，核对补录后能否正常保存。","kind":"流程设置","priority":"P2","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-15"},{"code":"T009","stage":"账号授权","role":"操作销售","title":"如何识别实际办理人？","action":"区分授权人和经办人，核实记录归属。","kind":"双方协作","priority":"P2","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-15"},{"code":"T010","stage":"首次使用","role":"群内销售","title":"群内销售能否正常交办？","action":"原表标记已解决。后续按不同成员分别核验。","kind":"技术协助","priority":"P1","status":"已解决","assigned":false,"origin":"飞书","day":"2026-12-15"},{"code":"T011","stage":"办理反馈","role":"提交人","title":"办理结果是否足够清楚？","action":"优先展示结论、待办和处理人。","kind":"流程设置","priority":"P3","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-15"},{"code":"T012","stage":"分配交接","role":"接单销售","title":"分配后能否自动通知接单销售？","action":"手动通知已可用，自动提醒仍需核验。","kind":"技术协助","priority":"P0","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-21"},{"code":"T013","stage":"任务提交","role":"提交人","title":"上一件没办完，还能发起下一件吗？","action":"核对连续提交的顺序和结果，避免漏接。","kind":"技术协助","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T014","stage":"分配交接","role":"接单销售","title":"交接卡是否包含必要信息？","action":"明确销售接手前需要看到的内容和待办。","kind":"流程设置","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T015","stage":"线索详情","role":"接单销售","title":"能否从交接卡直接查看线索？","action":"原表标记已解决。后续以接单人实际打开结果为准。","kind":"技术协助","priority":"P1","status":"已解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T016","stage":"拜访跟进","role":"拜访销售","title":"提交会议记录后能否自动登记跟进？","action":"手动提交已验证，自动触发仍需核对。","kind":"双方协作","priority":"P0","status":"测试中","assigned":false,"origin":"飞书","day":"2026-12-18"},{"code":"T017","stage":"商机推进","role":"商机负责人","title":"商机停留过久，是否收到推进提醒？","action":"分别验证未填下次跟进时间和阶段停留超时两种情况。","kind":"流程设置","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-11"},{"code":"T018","stage":"群内交办","role":"群内销售","title":"群内提交的请求有没有被接收？","action":"区分提交、收到请求与实际执行。","kind":"技术协助","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T019","stage":"任务回复","role":"提交人","title":"连续交办后是否每件都有答复？","action":"按提交顺序核对每条任务的最终回执。","kind":"技术协助","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T020","stage":"线索跟进","role":"跟进岗","title":"能否查看和更新负责的线索？","action":"按目标记录分别确认查看与修改能力。","kind":"技术协助","priority":"P2","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-15"},{"code":"T021","stage":"线索详情","role":"接单销售","title":"接手后能否快速找到联系入口？","action":"核对交接后的实际操作路径。","kind":"流程设置","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T022","stage":"结果提示","role":"提交人","title":"等待处理和请求失败能否区分？","action":"让提交人知道应该继续等待还是补办。","kind":"技术协助","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T023","stage":"连续提交","role":"提交人","title":"连续提交能否按顺序办理？","action":"核验多条消息能否逐一处理，不要求重复提交。","kind":"技术协助","priority":"P0","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T024","stage":"线索分配","role":"接单销售","title":"分配后线索归属是否正确？","action":"按业务规则分别确认所有人和跟进销售。","kind":"待定位","priority":"P3","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T025","stage":"任务执行","role":"提交人","title":"任务中断后能否恢复办理？","action":"核对恢复结果以及中断期间的待办。","kind":"技术协助","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T026","stage":"进度查询","role":"提交人","title":"如何知道任务进展到哪一步？","action":"核对长时间等待时，能否看到最近完成的动作。","kind":"待定位","priority":"P0","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T027","stage":"交接确认","role":"分配人","title":"交接卡发出后有没有结果反馈？","action":"发送、送达和销售本人接收分别确认。","kind":"流程设置","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-21"},{"code":"T028","stage":"商机协作","role":"商机负责人","title":"新增商机后如何衔接协作群？","action":"先核对触发条件和参与人范围，区分测试与正式启用。","kind":"双方协作","priority":"P0","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-22"},{"code":"T029","stage":"催办与交办","role":"提交人","title":"催办期间的新消息是否正常受理？","action":"核验催办与其他请求能否分别完成。","kind":"技术协助","priority":"P1","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-22"},{"code":"T030","stage":"通知接收","role":"收件销售","title":"信息较多的卡片能否正常送达？","action":"验证长内容的展示与发送结果。","kind":"双方协作","priority":"P2","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T031","stage":"群内分享","role":"拜访销售","title":"群内分享的会议记录能否被读取？","action":"区分主动提及和普通分享，分别验证。","kind":"技术协助","priority":"P0","status":"测试中","assigned":true,"origin":"飞书","day":"2026-12-22"},{"code":"T032","stage":"客户建档","role":"建档销售","title":"新建客户时能否同步建立首笔商机？","action":"核对两处必填信息和保存结果。","kind":"流程设置","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T033","stage":"线索转化","role":"跟进销售","title":"转为商机之前是否经过必要阶段？","action":"核对中间步骤和转化条件。","kind":"流程设置","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T034","stage":"团队协作","role":"线索团队","title":"交接后团队成员能否继续协作？","action":"逐人核验查看和办理范围。","kind":"待定位","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T035","stage":"建档确认","role":"创建人与主管","title":"谁收到了线索建档回执？","action":"分别核对创建人和主管的接收结果。","kind":"待定位","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T036","stage":"商机催办","role":"商机负责人","title":"首次跟进的计时是否准确？","action":"检查有效交接时间与实际提醒时点。","kind":"待定位","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T037","stage":"结果提示","role":"提交人","title":"错误提示有没有说明下一步？","action":"向销售说明业务状态和可执行的操作。","kind":"流程设置","priority":"P3","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T038","stage":"跟进状态","role":"跟进销售","title":"线索状态和跟进状态能否对应？","action":"比对同一线索在不同环节的最新状态。","kind":"流程设置","priority":"P1","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T039","stage":"线索流转","role":"跟进销售","title":"改完阶段后，后续提醒有没有启动？","action":"核对状态变更、提醒和后续任务是否同步。","kind":"流程设置","priority":"P1","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T040","stage":"阶段变更","role":"跟进销售","title":"线索变更后跟进进度是否同步？","action":"对照变更前后两项状态。","kind":"流程设置","priority":"P2","status":"测试中","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T041","stage":"拜访跟进","role":"拜访销售","title":"提交纪要文档能否直接发起跟进？","action":"分别验证文档和链接两种提交方式。","kind":"流程设置","priority":"P1","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T042","stage":"线索登记","role":"建档销售","title":"新建线索后，台账是否同步登记？","action":"逐步核对建档、事件接收和台账回写。","kind":"待定位","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-22"},{"code":"T043","stage":"定时检查","role":"跟进岗","title":"首次检查后能否自动安排下一次？","action":"核对后续计划是否建立，并在到期时验证执行结果。","kind":"待定位","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-22"},{"code":"T044","stage":"跟进转交","role":"接收销售","title":"转交单条跟进时，范围是否准确？","action":"核对指定记录和其他记录的实际归属。","kind":"流程设置","priority":"P0","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-22"},{"code":"T045","stage":"选择跟进","role":"提交人","title":"多个跟进记录能否准确选中一条？","action":"确认客户、原记录和目标接收人。","kind":"流程设置","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T046","stage":"线索阶段","role":"跟进销售","title":"转为商机前的阶段是否清楚可见？","action":"核对转化前的各阶段记录。","kind":"流程设置","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T047","stage":"变更续办","role":"跟进销售","title":"业务变更后，应办事项是否都已安排？","action":"按规则逐一核查后续动作，不只检查字段。","kind":"流程设置","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T048","stage":"跟进转交","role":"提交人","title":"纠正转交后如何防止再次选错？","action":"核实原归属已恢复，再验证单条转交。","kind":"流程设置","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-22"},{"code":"T049","stage":"跟进归属","role":"跟进销售","title":"如何确认跟进记录的实际发布人？","action":"区分发布人、实际沟通人和保存账号。","kind":"待定位","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-23"},{"code":"T050","stage":"规则生效","role":"提交人","title":"修改后的规则是否已在使用？","action":"比对正式版本和实际办理时采用的规则。","kind":"技术协助","priority":"P2","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-23"},{"code":"T051","stage":"业务接入","role":"销售人员","title":"正式接入前如何保障业务连续？","action":"核实正式接入安排及替代办理方式。","kind":"技术协助","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-23"},{"code":"T052","stage":"测试验证","role":"测试人员","title":"测试环境能否正常办理？","action":"仅代表测试环境的处理结果，不能外推生产状态。","kind":"技术协助","priority":"P2","status":"已解决","assigned":false,"origin":"飞书","day":"2026-12-23"},{"code":"T053","stage":"进度查询","role":"提交人","title":"等待办理结果的时间有没有缩短？","action":"在同一场景下比较优化前后的耗时。","kind":"待定位","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-23"},{"code":"T054","stage":"老客户留资","role":"原跟进销售","title":"老客户再次留资应交给谁？","action":"按客户状态确认是否优先分配给原跟进销售。","kind":"流程设置","priority":"P1","status":"进行中","assigned":false,"origin":"飞书","day":"2026-12-23"},{"code":"T055","stage":"官网留资","role":"接单销售","title":"官网提交的线索是否已补录并交接？","action":"核对建档结果、最终归属和销售接收情况。没有回执不等于销售没有跟进。","kind":"技术协助","priority":"P1","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-23"},{"code":"T056","stage":"修正跟进","role":"跟进销售","title":"更正跟进内容后能否核实原记录？","action":"分别确认修改权限与记录回读结果。","kind":"双方协作","priority":"P2","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T057","stage":"阅读跟进卡","role":"接单销售","title":"跟进卡能否快速看清下一步？","action":"核对移动端的内容和排版。","kind":"流程设置","priority":"P3","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T058","stage":"官网交接","role":"分配人","title":"官网线索转入人工分配时卡片是否正常？","action":"原表标记已解决，其他来源需单独核验。","kind":"流程设置","priority":"P0","status":"已解决","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T059","stage":"首次私聊","role":"销售人员","title":"首次交谈是否收到介绍和授权提示？","action":"分别核对两张卡的实际发送结果。","kind":"待定位","priority":"P2","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T060","stage":"交接反馈","role":"分配人","title":"交接结果卡能否完整展示？","action":"比对实际接收的内容与预期字段。","kind":"待定位","priority":"P2","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T061","stage":"生成交接卡","role":"接单销售","title":"各个业务步骤是否都有对应卡片？","action":"逐项核查录入、分配、交接与结果反馈。","kind":"双方协作","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T062","stage":"异常补办","role":"接单销售","title":"卡片生成失败后是否有人补办？","action":"核实异常登记、提醒、补办与最终回执。","kind":"流程设置","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-24"},{"code":"T063","stage":"线索分配","role":"指定销售","title":"指定接收的线索，实际交给了谁？","action":"按原单对照指定销售、实际负责人和交接结果。","kind":"流程设置","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-25"},{"code":"T064","stage":"核对异常","role":"销售主管","title":"异常清单是否包含已处理的线索？","action":"先核对最新状态，再决定是否继续提醒。","kind":"流程设置","priority":"P1","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-25"},{"code":"T065","stage":"催办与改派","role":"跟进销售","title":"催办前能否排除已失效的线索？","action":"检查记录是否有效、当前归属及最新办理情况。","kind":"流程设置","priority":"P0","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-25"},{"code":"T066","stage":"本人授权","role":"销售人员","title":"办理授权时是否匹配当前本人？","action":"按当前提交人和所需系统核对身份。","kind":"流程设置","priority":"P1","status":"待解决","assigned":false,"origin":"飞书","day":"2026-12-25"},{"code":"T067","stage":"首判催办","role":"跟进销售","title":"提醒卡能否直接用于办理？","action":"将预期样式与销售实际看到的内容逐项对比。","kind":"待定位","priority":"P0","status":"待解决","assigned":true,"origin":"飞书","day":"2026-12-25"},{"code":"T068","stage":"每日巡检","role":"销售运营","title":"每天的巡检能否发现没有启动的任务？","action":"用原始提交与计划对比执行结果，核对漏办和迟到回执。","kind":"双方协作","priority":"P0","status":"进行中","assigned":true,"origin":"飞书","day":"2026-12-25"},{"code":"T069","stage":"创建任务","role":"跟进销售","title":"创建任务后，跟进销售是否正确保留？","action":"核对创建前选择的销售和任务保存后的归属。","kind":"待定位","priority":"P0","status":"待解决","assigned":false,"origin":"飞书","day":null}],"focus":["T001","T063","T002","T055","T003","T066","T004","T005","T069","T065"],"logs":[["2026-12-25","周五","入口核对：79 条可见请求均有启动记录","外部入口总量未知，不能据此计算全量漏单率。",""],["2026-12-25","周五","7 次受阻涉及 6 个上游任务","同一任务可有多个步骤，不能将受阻次数计为问题数。","T002"],["2026-12-25","周五","4 张跟进工单中，3 张需要复核","先核对最后一次提交结果，避免重复办理。","T005"],["2026-12-25","周五","一笔拜访跟进仍待确认保存结果","先核实原商机是否已有记录，再决定是否补录。","T001"],["2026-12-25","周五","两笔表单有运行结果，保存仍需核实","其中一笔跨统计时段完成，应按原记录追踪。","T004"],["2026-12-26","周六","一笔请求未匹配到启动记录","需确认是否重试，暂不能认定漏单。","T003"],["2026-12-26","周六","归属未变，不代表补办成功","查询记录不能替代保存凭据。","T001"],["2026-12-27","周日","本期追踪结束，保留未结事项","周末仅有跟进材料，不将没有新增凭据判为零异常。","T001"]],"window":["2026-12-25","2026-12-27"],"period":"2026.12.25 — 12.27","caption":"问题清单截至 12 月 25 日，后续追踪至 12 月 27 日。周末数据仅覆盖已知事项。"}</script>
+<script>
+function art() {
+  return `<svg class="art" viewBox="0 0 250 230" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><g transform="translate(209 118)">${[39,65,91,118,145,172].map(s=>`<circle r="${s}" stroke="#bce7bc" stroke-opacity=".19"/>`).join('')}<path d="M-129-5H57M-1-115V119M-103-97L52 52M-100 91L43 -38" stroke="#bce7bc" opacity=".15" stroke-dasharray="3 6"/><path d="M0 0L-120 69A139 139 0 0 1 -134-37Z" fill="url(#beam)"/><path d="M0 0L-121 69" stroke="#c3e79d" stroke-opacity=".45"/><circle r="20" fill="#b6df9e" opacity=".1"/><circle r="11" fill="#bfe3ac" opacity=".3"/><circle r="5.3" fill="#d6faa2"/><circle cx="-82" cy="39" r="4" fill="#c8ecad"/><circle cx="-82" cy="39" r="9" stroke="#c8ecad" opacity=".3"/><circle cx="-37" cy="-54" r="3.7" fill="#88caba"/></g><defs><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#bceb93" stop-opacity="0"/><stop offset="1" stop-color="#bceb93" stop-opacity=".24"/></linearGradient></defs></svg>`
+}
+// Read-only view. No user storage, remote API, CRM actions or links to source records.
+(() => {
+  'use strict';
+  const $=s=>document.querySelector(s), page=$('#page'), sheet=$('#sheet');
+  const seed=JSON.parse($('#initial').textContent), all=seed.items;
+  const esc=x=>String(x??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon=id=>`<svg aria-hidden="true" class="i"><use href="#${id}"/></svg>`;
+  const routes={overview:'首页',actions:'问题台账',process:'流程设置',tech:'技术协助',logs:'巡检日志'};
+  const kinds=['流程设置','技术协助','双方协作','待定位'];
+  const colors=['#127866','#7395c2','#ccb469','#9cacaa'];
+  const active=r=>!['已解决','已关闭'].includes(r.status);
+  const verify=r=>['测试中','待复验'].includes(r.status);
+  const added=r=>r.origin==='飞书'&&r.day>=seed.window[0]&&r.day<=seed.window[1];
+  const current=all.filter(active);
+  const order=(a,b)=>Number(active(b))-Number(active(a))||a.priority.localeCompare(b.priority,'en')||(b.day||'').localeCompare(a.day||'')||a.code.localeCompare(b.code);
+  const lookup=id=>all.find(r=>r.code===id);
+  const status=r=>`<span class="tag ${esc(r.status)}">${esc(r.status)}</span>`;
+  const priority=r=>`<span class="mini ${r.priority.toLowerCase()}">${esc(r.priority==='待定'?'待定级':r.priority)}</span>`;
+  const owner=r=>r.assigned?'<span>已指定</span>':`<span class="${active(r)?'warn':'muted'}">未填写</span>`;
+  const category=k=>`<span class="flex" style="gap:6px"><i class="dot" style="--col:${colors[kinds.indexOf(k)]}"></i>${esc(k)}</span>`;
+  const tabs=(list,active,field)=>list.map(n=>`<button class="filter ${active===n?'on':''}" aria-pressed="${active===n}" data-${field}="${esc(n)}">${esc(n)}</button>`).join('');
+  const link=(path,t)=>`<button class="link" data-route="${esc(path)}">${esc(t)} ${icon('arrow')}</button>`;
+  const title=(name,desc)=>`<div class="title"><div><h1>${esc(name)}</h1><p>${esc(desc)}</p></div><span class="meta">${icon('calendar')}${esc(seed.period)}</span></div>`;
+  const filters=['全部状态','未结','未填负责人','待复验','待核实','待解决','进行中','测试中','已复发','已解决','已关闭'];
+  const prioritySet=['全部级别','P0','P1','P2','P3','待定'];
+  const origins=['全部来源','飞书','巡检'];
+  let mode='overview', focus='优先跟进', date='全部', query='', kind='',state='',level='',origin='',notice;
+
+  function rows(list,full=false){
+    if(!list.length)return `<div class="empty">当前没有符合条件的事项${full?'<button class="link" data-clear>清除筛选</button>':''}</div>`;
+    return `<div class="grid head"><div>问题与业务步骤</div><div>涉及角色</div>${full?'<div>处理方向</div>':''}<div>负责人</div><div>当前进度</div><span></span></div>`+list.map(r=>`<div role="button" tabindex="0" class="grid row" data-code="${r.code}"><div><div class="headline">${esc(r.title)}</div><div class="caption">${priority(r)}<span class="id">${r.code}</span> · ${esc(r.stage)}${full?'':' · '+esc(r.kind)}</div></div><div class="cell">${esc(r.role)}</div>${full?`<div class="cell">${category(r.kind)}</div>`:''}<div class="cell">${owner(r)}</div><div class="cell">${status(r)}</div>${icon('open')}</div>`).join('');
+  }
+  function home(){
+    const picked=seed.focus.map(lookup).filter(r=>r&&active(r));
+    const choices={优先跟进:picked.slice(0,6),['清单新增 '+all.filter(added).length]:all.filter(added).sort(order),待核实:current.filter(r=>r.status==='待核实'),未填负责人:current.filter(r=>!r.assigned).sort(order),待复验:current.filter(verify).sort(order)};
+    const main=picked[0]||current[0];
+    const data=[['未结事项',current.length,'actions/open'],['P0 未结',current.filter(r=>r.priority==='P0').length,'actions/p0'],['待复验',current.filter(verify).length,'actions/verify'],['未填负责人',current.filter(r=>!r.assigned).length,'actions/unassigned']];
+    const tally=kinds.map(k=>current.filter(r=>r.kind===k).length);
+    const chosen=main?`<div class="eyebrow"><span class="flag">优先核查</span>${esc(main.stage)}　/　${main.code}</div><h2>${esc(main.title)}</h2><p>${esc(main.action)}</p><button class="btn" data-code="${main.code}">查看详情 ${icon('arrow')}</button>`:'<h2>暂无待跟进事项</h2>';
+    page.innerHTML=title('巡检概览',seed.caption)+`<div class="dash"><div class="panel feature">${art()}${chosen}</div>
+    <section class="summary panel"><div class="between"><h2>整改进度</h2>${link('actions',`全部 ${all.length} 项`)}</div>
+    <div class="stat">${data.map(([name,n,url],i)=>`<button data-route="${url}"><b class="${i===1?'warn':''}">${n}</b><span>${name}</span></button>`).join('')}</div>
+    <div class="pool"><div class="bar">${tally.map((n,i)=>n?`<span style="flex:${n};--col:${colors[i]}"></span>`:'').join('')}</div>
+    <div class="legend">${kinds.map((k,i)=>`<button data-route="actions/k${i}"><i class="dot" style="--col:${colors[i]}"></i>${k} <b>${tally[i]}</b></button>`).join('')}</div></div></section></div>
+    <section class="panel board"><div class="boardHead"><h2>跟进清单</h2><div class="tabs">${tabs(Object.keys(choices),focus,'focus')}</div>${link('actions','查看全部')}</div>${rows(choices[focus])}<div class="tableFoot">${focus==='优先跟进'?'优先展示 '+choices[focus].length+' 项':'共 '+choices[focus].length+' 项'}　/　点击任一行查看业务步骤和下一步</div></section>
+    <div class="notes"><b>统计口径</b>　${all.filter(r=>r.origin==='飞书').length} 条问题清单记录与 ${all.filter(r=>r.origin==='巡检').length} 组巡检线索分开登记，不代表同等数量的独立故障。双方协作只计一次，测试中计入待复验。${link('logs','查看巡检日志')}</div>`;
+  }
+  function matches(r){
+    if(['tech','process'].includes(mode)&&![routes[mode],'双方协作'].includes(r.kind))return false;
+    if(kind&&kind!==r.kind||level&&level!==r.priority||origin&&origin!==r.origin)return false;
+    if(state&&!(state==='未结'?active(r):state==='未填负责人'?active(r)&&!r.assigned:state==='待复验'?verify(r):state===r.status))return false;
+    return [r.code,r.title,r.role,r.stage,r.action].join(' ').toLowerCase().includes(query.toLowerCase().trim());
+  }
+  function showRows(){const rr=all.filter(matches).sort(order);$('#list').innerHTML=`<div class="tableFoot between"><span>匹配 <b>${rr.length}</b> 项 · ${rr.filter(active).length} 项未结</span><button class="link" data-clear>清除筛选</button></div>${rows(rr,true)}`}
+  function select(name,list,v){return `<select data-select="${name}" aria-label="${list[0]}">${list.map((t,i)=>`<option value="${i?t:''}" ${v===t?'selected':''}>${t}</option>`).join('')}</select>`}
+  function ledger(){
+    let desc={actions:'按步骤、级别和进度查找。编号仅用于这份公开摘要。',tech:'查看需要平台或技术支持的事项，包含双方协作。',process:'查看业务规则、交接和异常补办流程，包含双方协作。'};
+    page.innerHTML=title(routes[mode],desc[mode])+`<section class="panel listing board">${mode==='actions'?`<div class="tabs viewTabs">${tabs(['全部方向',...kinds],kind||'全部方向','kind')}</div>`:''}<div class="filters"><label class="search">${icon('search')}<input type="search" aria-label="搜索问题" placeholder="搜索问题、角色、业务步骤…" value="${esc(query)}"></label>${select('state',filters,state)+select('level',prioritySet,level)+select('origin',origins,origin)}</div><div id="list"></div></section>`;showRows();
+  }
+  function journal(){
+    const entries=seed.logs.slice().reverse();const days=['全部',...new Set(entries.map(a=>a[0]))];
+    page.innerHTML=title('巡检日志',seed.caption)+`<div class="tabs" style="flex-wrap:wrap">${tabs(days,date,'day')}</div><section class="entries panel">${entries.filter(a=>date==='全部'||a[0]===date).map(([d,dt,t,m,id])=>`<div class="entry"><div class="entrytime"><b>${esc(d)}</b> ${esc(dt)}</div><div><h3>${esc(t)}</h3><p>${esc(m)}</p></div>${id?`<button class="link" data-code="${id}">查看事项 ${icon('arrow')}</button>`:''}</div>`).join('')}</section><div class="notes">仅展示汇总观察。没有新回执不能证明工作已经完成，跨日记录按原事项持续追踪。</div>`;
+  }
+  function detail(id){
+    const r=lookup(id);if(!r)return;
+    const related=seed.logs.filter(l=>l[4]===id);
+    sheet.innerHTML=`<div class="between dtop"><h2 id="dialogtitle">${r.code} · 事项详情</h2><button data-close class="iconbtn" aria-label="关闭">${icon('x')}</button></div><div class="inner"><div class="flex detailStatus">${priority(r)}${status(r)}${category(r.kind)}</div><h2>${esc(r.title)}</h2>
+    <div class="facts">${[['销售步骤',r.stage],['涉及角色',r.role],['发现日期',r.day||'日期待核'],['负责人',r.assigned?'已指定':'未填写'],['来源',r.origin==='飞书'?'飞书问题清单':'巡检追踪'],['查看方式','脱敏只读']].map(([k,v])=>`<div><div class="infoTitle">${k}</div><b>${esc(v)}</b></div>`).join('')}</div><div class="block next"><h3>核查与处理</h3>${esc(r.action)}</div>
+    ${related.length?`<h3>相关巡检记录</h3><div class="timeline">${related.map(([d,dt,t,m])=>`<div><div class="time">${d}</div><strong>${esc(t)}</strong><p>${esc(m)}</p></div>`).join('')}</div>`:''}<p class="sm">状态取自当期快照。处理方向为建议，不代表已经完成线上复验。</p></div>`;
+    if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+  }
+  function init(){
+    if(sheet.open)sheet.close();
+    const [key,filter]=location.hash.slice(1).split('/');mode=Object.hasOwn(routes,key)?key:'overview';
+    focus='优先跟进';date='全部';query=kind=state=level=origin='';
+    if(mode==='actions'){
+      if(filter==='open')state='未结';if(filter==='verify')state='待复验';if(filter==='unassigned')state='未填负责人';if(filter==='p0'){state='未结';level='P0'}
+      if(/^k[0-3]$/.test(filter||'')){state='未结';kind=kinds[Number(filter.slice(1))]}
+    }
+    $('#nav').innerHTML=Object.entries(routes).map(([slug,t])=>`<button data-route="${slug}" class="${mode===slug?'active':''}" ${mode===slug?'aria-current="page"':''}>${t}</button>`).join('');
+    if(mode==='overview')home();else if(mode==='logs')journal();else ledger();window.scrollTo(0,0);
+  }
+  function navigate(hash){if('#'+hash===location.hash)init();else location.hash=hash}
+  function clearQuick(){if(mode==='actions'&&location.hash.includes('/'))history.replaceState(null,'','#actions')}
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('button,[data-code]');if(!el)return;const d=el.dataset;
+    if(d.route)navigate(d.route);else if(d.go)navigate('overview');else if(d.code)detail(d.code);
+    else if(d.close!==undefined)sheet.close();else if(d.focus){focus=d.focus;home()}
+    else if(d.kind!==undefined){clearQuick();kind=d.kind==='全部方向'?'':d.kind;ledger()}
+    else if(d.clear!==undefined){clearQuick();query=kind=level=origin=state='';ledger()}
+    else if(d.day){date=d.day;journal()}
+  });
+  page.addEventListener('keydown',e=>{if(e.target.matches('.row')&&['Enter',' '].includes(e.key)){e.preventDefault();detail(e.target.dataset.code)}});
+  page.addEventListener('input',e=>{if(e.target.type==='search'){query=e.target.value;showRows()}});
+  page.addEventListener('change',e=>{const type=e.target.dataset.select;if(!type)return;clearQuick();const v=e.target.value;if(type==='level')level=v;if(type==='state')state=v;if(type==='origin')origin=v;showRows()});
+  $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#toast').textContent='已复制当前页面链接';$('#toast').classList.add('show');clearTimeout(notice);notice=setTimeout(()=>$('#toast').classList.remove('show'),2100)}catch{window.prompt('复制当前页面链接',location.href)}};
+  window.addEventListener('hashchange',init);init();
+})();
+
+</script></body></html>
